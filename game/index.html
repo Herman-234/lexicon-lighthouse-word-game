@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lexicon Lighthouse — 30 Levels, 7 Keepers, 18 Lantern Charms</title>
+<style>
+  :root { --ink:#f5e9c8; --dim:#c9b98a; --gold:#ffcf4d; --teal:#37d6c8; --red:#ff6b5e; --panel:#1d2f45; --panel2:#14222f; --line:#3d5a76; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background: radial-gradient(1200px 700px at 50% -10%, #274b63 0%, #10202e 55%, #081420 100%); color:var(--ink); font-family: Georgia, 'Times New Roman', serif; min-height:100vh; display:flex; justify-content:center; }
+  #app { width:100%; max-width:760px; padding:18px 16px 40px; }
+  h1 { font-size:34px; letter-spacing:1px; color:var(--gold); text-align:center; text-shadow:0 0 22px rgba(255,207,77,.45); }
+  .sub { text-align:center; color:var(--dim); margin:6px 0 14px; font-style:italic; }
+  .card { background:linear-gradient(180deg, var(--panel), var(--panel2)); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px; box-shadow:0 8px 30px rgba(0,0,0,.45); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .pill { background:#0d1a26; border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:14px; color:var(--dim); }
+  .pill b { color:var(--ink); }
+  .pill .gold { color:var(--gold); }
+  button { font-family:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--line); background:#24405a; color:var(--ink); padding:10px 16px; font-size:16px; }
+  button:hover { background:#2e5170; }
+  button.primary { background:var(--gold); color:#241a00; border-color:var(--gold); font-weight:bold; }
+  button.primary:hover { background:#ffd977; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.small { padding:6px 10px; font-size:14px; }
+  .clue { font-size:21px; line-height:1.45; text-align:center; margin:10px 0 4px; min-height:58px; }
+  .clue small { display:block; font-size:13px; color:var(--dim); font-style:italic; margin-top:4px; }
+  .slots { display:flex; gap:7px; justify-content:center; margin:16px 0 10px; flex-wrap:wrap; }
+  .slot { width:46px; height:56px; border:2px solid var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:bold; background:#0d1a26; cursor:pointer; }
+  .slot.filled { border-color:var(--gold); color:var(--gold); }
+  .slot.fogged { border-style:dashed; color:#7d90a5; font-size:22px; }
+  .rack { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; min-height:58px; }
+  .tile { width:50px; height:58px; border-radius:10px; border:1px solid #6b8aa5; background:linear-gradient(180deg,#3a6a8c,#24405a); color:#fff; font-size:28px; font-weight:bold; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 3px 0 #16283a; }
+  .tile:hover { transform:translateY(-2px); }
+  .tile.used { opacity:.25; pointer-events:none; }
+  .tile.decoy { border-color:#7a5a3a; background:linear-gradient(180deg,#6b4a2f,#4a3category420); }
+  .msg { text-align:center; min-height:26px; font-size:17px; margin:8px 0; }
+  .msg.good { color:#7dff9e; } .msg.bad { color:var(--red); }
+  .keeper { display:flex; gap:12px; align-items:flex-start; }
+  .avatar { width:64px; height:64px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe9a8, #c98f1b 70%); display:flex; align-items:center; justify-content:center; font-size:34px; flex-shrink:0; }
+  .keeper p { font-size:15px; line-height:1.5; color:var(--dim); }
+  .keeper p b { color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:12px; }
+  .cell { border:1px solid var(--line); border-radius:10px; padding:10px; background:#0d1a26; font-size:14px; }
+  .cell b { color:var(--gold); display:block; margin-bottom:3px; }
+  .cell.locked { opacity:.45; }
+  .charm { font-size:13px; }
+  .charm b { color:var(--teal); }
+  .timer { font-size:20px; font-weight:bold; color:var(--teal); }
+  .timer.low { color:var(--red); }
+  .bar { height:10px; background:#0d1a26; border-radius:99px; overflow:hidden; border:1px solid var(--line); margin-top:8px; }
+  .bar > div { height:100%; background:linear-gradient(90deg, var(--gold), var(--teal)); }
+  .foot { text-align:center; color:var(--dim); font-size:13px; margin-top:16px; }
+  .big { font-size:26px; text-align:center; color:var(--gold); margin:8px 0; }
+  .center { text-align:center; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🗼 THE LEXICON LIGHTHOUSE</h1>
+  <p class="sub">30 levels &middot; 7 keepers &middot; 18 lantern charms &mdash; guide fog-bound words home</p>
+
+  <!-- TITLE SCREEN -->
+  <div id="screen-title" class="card">
+    <div class="keeper">
+      <div class="avatar">🕯️</div>
+      <p><b>Keeper Ivo, the last Lighthouse Keeper, greets you:</b> “Every night the fog
+      steals words from the sea and scatters their letters across my lamp room. Rebuild each
+      word from its letters, answer its riddle, and light it home before the fog thickens.
+      Some letters are fogged — you must guess them from the clue alone. Solve all
+      <b>30 levels</b>, earn the trust of all <b>7 keepers</b>, and the lighthouse is yours.”</p>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <span class="pill">📖 <b>How to play:</b> read the riddle, tap rack letters to fill the slots, press <b>Light It!</b></span>
+      <span class="pill">🌫️ Fogged letters show as “?” — guess them from the clue</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="pill">🔗 <b>Word-chain:</b> the last letter of each solved word lights the first slot of the next level</span>
+      <span class="pill">⛈️ Storm levels are timed — beat the fog clock</span>
+    </div>
+    <div class="center" style="margin-top:18px">
+      <button class="primary" id="btn-start" style="font-size:20px;padding:14px 34px">🕯️ Begin the Watch</button>
+      <button id="btn-endless">🌊 Endless Fog (60 words)</button>
+    </div>
+    <div class="center" style="margin-top:14px">
+      <button class="small" id="btn-keepers">Meet the 7 Keepers</button>
+      <button class="small" id="btn-charms">See the 18 Lantern Charms</button>
+    </div>
+    <div id="roster" class="hidden"></div>
+    <p class="foot">Best: <span id="best-score">0</span> points &middot; <span id="best-level">0</span>/30 levels lit &middot; progress saves on this device</p>
+  </div>
+
+  <!-- PLAY SCREEN -->
+  <div id="screen-play" class="card hidden">
+    <div class="row">
+      <span class="pill">Level <b id="hud-level">1</b>/30 &middot; <span id="hud-chapter">Chapter 1</span></span>
+      <span class="pill">⭐ Score <b class="gold" id="hud-score">0</b> &middot; 🔥 Streak <b id="hud-streak">0</b></span>
+      <span class="pill timer" id="hud-timer"></span>
+    </div>
+    <div class="bar"><div id="hud-progress" style="width:3%"></div></div>
+    <div class="keeper" style="margin-top:12px">
+      <div class="avatar" id="keeper-avatar">🌊</div>
+      <p id="keeper-line"></p>
+    </div>
+    <p class="clue" id="clue"></p>
+    <div class="slots" id="slots"></div>
+    <div class="rack" id="rack"></div>
+    <div class="msg" id="msg"></div>
+    <div class="row" style="justify-content:center">
+      <button class="primary" id="btn-submit">💡 Light It!</button>
+      <button id="btn-shuffle">🔀 Shuffle</button>
+      <button id="btn-reveal">🔦 Reveal a fogged letter (−40)</button>
+      <button id="btn-charm">✨ Use a charm</button>
+      <button id="btn-quit">🏠 Leave</button>
+    </div>
+    <div id="charm-row" class="hidden" style="margin-top:10px"></div>
+  </div>
+
+  <!-- LEVEL COMPLETE / GAME OVER -->
+  <div id="screen-done" class="card hidden">
+    <p class="big" id="done-title"></p>
+    <p class="center" id="done-body" style="line-height:1.6"></p>
+    <p class="center" style="margin-top:8px" id="done-score"></p>
+    <div class="center" style="margin-top:16px">
+      <button class="primary" id="btn-next">➡️ Next Level</button>
+      <button id="btn-replay">↻ Replay</button>
+      <button id="btn-home">🏠 Title</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/data.js"></script>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
