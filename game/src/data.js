@@ -82,7 +82,7 @@ export const CHARMS = [
   { id: "ruby",    name: "Ruby Charm",       effect: "streak",  desc: "Protects your streak on a wrong guess", cost: 180, start: 0 },
 ];
 
-// Endless Fog: 60 extra words with clues, shuffled each run
+// Endless Fog: 62 extra words with clues, shuffled each run
 export const ENDLESS = [
   ["MOON", "I rule the night tides and change my shape every month."],
   ["STAR", "I twinkle above the lighthouse on clear nights."],
